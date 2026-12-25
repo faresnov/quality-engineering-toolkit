@@ -1,6 +1,10 @@
-export function analyze({defects,actions=[]}){
+function isoDate(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===s;}
+export function analyze({defects,actions=[],asOf=null,targetPercent=80}){
+ if(asOf!==null&&!isoDate(asOf))throw Error('Invalid asOf date');if(!Number.isFinite(targetPercent)||targetPercent<=0||targetPercent>100)throw Error('Invalid targetPercent');
  const map=new Map();for(const d of defects){if(typeof d.category!=='string'||!d.category.trim()||!Number.isInteger(d.count)||d.count<0)throw Error('Invalid defect');map.set(d.category,(map.get(d.category)||0)+d.count);}
  const total=[...map.values()].reduce((a,b)=>a+b,0);let accum=0;const pareto=[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([category,count])=>{accum+=count;return{category,count,percent:total?Number((100*count/total).toFixed(2)):0,cumulativePercent:total?Number((100*accum/total).toFixed(2)):0}});
- const ids=new Set();for(const a of actions){if(!a.id||ids.has(a.id)||!a.description||!a.owner||!['open','in-progress','verified'].includes(a.status))throw Error('Invalid action');if(a.status==='verified'&&!a.evidence?.trim())throw Error('Verification evidence required');ids.add(a.id);}
- return {total,pareto,actions:{total:actions.length,verified:actions.filter(a=>a.status==='verified').length,open:actions.filter(a=>a.status!=='verified').map(a=>({id:a.id,owner:a.owner,description:a.description,status:a.status}))}};
+ const ids=new Set();for(const a of actions){if(!a.id||ids.has(a.id)||!a.description||!a.owner||!['open','in-progress','verified'].includes(a.status))throw Error('Invalid action');if(a.status==='verified'&&!a.evidence?.trim())throw Error('Verification evidence required');if(a.dueDate!==undefined&&!isoDate(a.dueDate))throw Error('Invalid dueDate');ids.add(a.id);}
+ const priority=[];let covered=0;for(const p of pareto){if(!total||covered/total*100>=targetPercent)break;priority.push(p.category);covered+=p.count;}
+ const overdue=asOf===null?null:actions.filter(a=>a.status!=='verified'&&a.dueDate&&a.dueDate<asOf).map(a=>a.id);
+ return {total,pareto,targetPercent,priority,asOf,overdue,actions:{total:actions.length,verified:actions.filter(a=>a.status==='verified').length,open:actions.filter(a=>a.status!=='verified').map(a=>({id:a.id,owner:a.owner,description:a.description,status:a.status}))}};
 }

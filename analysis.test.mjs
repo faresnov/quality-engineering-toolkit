@@ -1,3 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {analyze} from './analysis.mjs';
 test('aggregates repeated defect categories and sorts counts',()=>{const r=analyze({defects:[{category:'X',count:3},{category:'Y',count:8},{category:'X',count:2}]});assert.equal(r.total,13);assert.equal(r.pareto[0].category,'Y');assert.equal(r.pareto[1].cumulativePercent,100);});
 test('verified action needs evidence',()=>assert.throws(()=>analyze({defects:[],actions:[{id:'x',owner:'owner',description:'test',status:'verified'}]}),/evidence/));
+test('target priority and overdue use supplied review date',()=>{const r=analyze({defects:[{category:'A',count:7},{category:'B',count:2},{category:'C',count:1}],asOf:'2026-01-03',targetPercent:80,actions:[{id:'1',owner:'demo',description:'review',status:'open',dueDate:'2026-01-02'}]});assert.deepEqual(r.priority,['A','B']);assert.deepEqual(r.overdue,['1']);assert.deepEqual(analyze({defects:[]}).priority,[]);});
+test('rejects nonexistent date',()=>assert.throws(()=>analyze({defects:[],asOf:'2026-02-31'}),/asOf/));
