@@ -1,0 +1,28 @@
+{
+  "defects": [
+    {
+      "category": "Alignment",
+      "count": 36
+    },
+    {
+      "category": "Missing label",
+      "count": 18
+    },
+    {
+      "category": "Surface mark",
+      "count": 11
+    },
+    {
+      "category": "Other",
+      "count": 5
+    }
+  ],
+  "actions": [
+    {
+      "id": "DEMO-A1",
+      "description": "Evaluate revised inspection checklist",
+      "owner": "Demo team",
+      "status": "in-progress"
+    }
+  ]
+}

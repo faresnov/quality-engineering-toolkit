@@ -1,0 +1,6 @@
+export function analyze({defects,actions=[]}){
+ const map=new Map();for(const d of defects){if(typeof d.category!=='string'||!d.category.trim()||!Number.isInteger(d.count)||d.count<0)throw Error('Invalid defect');map.set(d.category,(map.get(d.category)||0)+d.count);}
+ const total=[...map.values()].reduce((a,b)=>a+b,0);let accum=0;const pareto=[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([category,count])=>{accum+=count;return{category,count,percent:total?Number((100*count/total).toFixed(2)):0,cumulativePercent:total?Number((100*accum/total).toFixed(2)):0}});
+ const ids=new Set();for(const a of actions){if(!a.id||ids.has(a.id)||!a.description||!a.owner||!['open','in-progress','verified'].includes(a.status))throw Error('Invalid action');if(a.status==='verified'&&!a.evidence?.trim())throw Error('Verification evidence required');ids.add(a.id);}
+ return {total,pareto,actions:{total:actions.length,verified:actions.filter(a=>a.status==='verified').length,open:actions.filter(a=>a.status!=='verified').map(a=>({id:a.id,owner:a.owner,description:a.description,status:a.status}))}};
+}

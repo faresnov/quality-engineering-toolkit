@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {analyze} from './analysis.mjs';
+test('aggregates repeated defect categories and sorts counts',()=>{const r=analyze({defects:[{category:'X',count:3},{category:'Y',count:8},{category:'X',count:2}]});assert.equal(r.total,13);assert.equal(r.pareto[0].category,'Y');assert.equal(r.pareto[1].cumulativePercent,100);});
+test('verified action needs evidence',()=>assert.throws(()=>analyze({defects:[],actions:[{id:'x',owner:'owner',description:'test',status:'verified'}]}),/evidence/));
