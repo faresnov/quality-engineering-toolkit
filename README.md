@@ -4,6 +4,14 @@
 
 [![Automated release](https://github.com/faresnov/quality-engineering-toolkit/actions/workflows/release.yml/badge.svg)](https://github.com/faresnov/quality-engineering-toolkit/actions/workflows/release.yml) [![Releases](https://img.shields.io/github/v/release/faresnov/quality-engineering-toolkit?include_prereleases)](https://github.com/faresnov/quality-engineering-toolkit/releases)
 
+## Start here
+
+[Product overview and worked example](https://faresnov.com/software/quality-engineering-toolkit) · [Versioned release v0.2.0](https://github.com/faresnov/quality-engineering-toolkit/releases/tag/v0.2.0) · [Technical guide](docs/ENGINEERING_GUIDE.md)
+
+**Documented fictional example:** Fictional defects: **70** · Top two categories: **77.14%** · Categories to reach 80%: **3**.
+
+The documented fixture shows why two categories may be insufficient for an 80% cumulative target. It prioritizes investigation; it does not identify a verified root cause.
+
 Turn a defect count list into a Pareto report and track evidence-based corrective actions using structured 5-Why and 8D templates.
 
 An independently written, MIT-licensed portfolio project by [Fares Al-Shubeilat](https://faresnov.com). This repository contains only original code and synthetic examples; no employer or research participant records.
@@ -41,8 +49,12 @@ Current source version: **v0.2.0**.
 - [Shopfloor Insights](https://github.com/faresnov/shopfloor-insights) — Interactive fault Pareto and yield analytics
 - [Manufacturing Traceability Toolkit](https://github.com/faresnov/manufacturing-traceability-toolkit) — Serial-level traceability
 
-[All projects and visual demos](https://faresnov.com/#open-source) · [Report an issue](https://github.com/faresnov/quality-engineering-toolkit/issues) · [Contribution guide](CONTRIBUTING.md). Please use only fictional reproductions when filing issues.
+[All ten software projects and worked examples](https://faresnov.com/engineering#catalog) · [Report an issue](https://github.com/faresnov/quality-engineering-toolkit/issues) · [Contribution guide](CONTRIBUTING.md). Please use only fictional reproductions when filing issues.
 
 ## Faresnov Engineering ecosystem
 
 Part of [Faresnov Engineering](https://faresnov.com/engineering), an independent collection of practical open-source analysis tools. Use [Shopfloor Insights](https://github.com/faresnov/shopfloor-insights) for test-log Pareto and I-MR measurement analysis; this toolkit focuses on defect counts, corrective actions and structured improvement records. Inputs remain separate. See the [software catalog](https://faresnov.com/engineering) for repositories, demos and tutorials.
+
+## Cite this software
+
+Al-Shubeilat, F. (2026). *Quality Engineering Toolkit* (v0.2.0) [Computer software]. [Versioned source release](https://github.com/faresnov/quality-engineering-toolkit/releases/tag/v0.2.0). Use [CITATION.cff](CITATION.cff) and [ORCID 0009-0005-3147-0691](https://orcid.org/0009-0005-3147-0691) to identify the author and exact version. No DOI is asserted for this release.

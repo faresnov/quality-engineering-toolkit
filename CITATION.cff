@@ -7,6 +7,13 @@ authors:
     family-names: Al-Shubeilat
     orcid: "https://orcid.org/0009-0005-3147-0691"
 repository-code: "https://github.com/faresnov/quality-engineering-toolkit"
-url: "https://faresnov.com/engineering"
+url: "https://faresnov.com/software/quality-engineering-toolkit"
 license: MIT
 version: "0.2.0"
+date-released: 2026-12-25
+keywords:
+  - "continuous-improvement"
+  - "javascript"
+  - "lean-manufacturing"
+  - "pareto"
+  - "quality-engineering"
