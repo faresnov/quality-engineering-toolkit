@@ -1,5 +1,7 @@
 # Quality Engineering Toolkit
 
+**Practical defect prioritization and continuous-improvement worksheets for engineers.** Explore the included synthetic examples and templates.
+
 [![Automated release](https://github.com/faresnov/quality-engineering-toolkit/actions/workflows/release.yml/badge.svg)](https://github.com/faresnov/quality-engineering-toolkit/actions/workflows/release.yml) [![Releases](https://img.shields.io/github/v/release/faresnov/quality-engineering-toolkit?include_prereleases)](https://github.com/faresnov/quality-engineering-toolkit/releases)
 
 Turn a defect count list into a Pareto report and track evidence-based corrective actions using structured 5-Why and 8D templates.
@@ -33,3 +35,10 @@ MIT. Contributions and issue reports welcome.
 - [Contributing](CONTRIBUTING.md)
 
 Current source version: **v0.2.0**.
+
+## Explore related projects
+
+- [Shopfloor Insights](https://github.com/faresnov/shopfloor-insights) — Interactive fault Pareto and yield analytics
+- [Manufacturing Traceability Toolkit](https://github.com/faresnov/manufacturing-traceability-toolkit) — Serial-level traceability
+
+[All projects and visual demos](https://faresnov.com/#open-source) · [Report an issue](https://github.com/faresnov/quality-engineering-toolkit/issues) · [Contribution guide](CONTRIBUTING.md). Please use only fictional reproductions when filing issues.
