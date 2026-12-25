@@ -42,3 +42,7 @@ Current source version: **v0.2.0**.
 - [Manufacturing Traceability Toolkit](https://github.com/faresnov/manufacturing-traceability-toolkit) — Serial-level traceability
 
 [All projects and visual demos](https://faresnov.com/#open-source) · [Report an issue](https://github.com/faresnov/quality-engineering-toolkit/issues) · [Contribution guide](CONTRIBUTING.md). Please use only fictional reproductions when filing issues.
+
+## Faresnov Engineering ecosystem
+
+Part of [Faresnov Engineering](https://faresnov.com/engineering), an independent collection of practical open-source analysis tools. Use [Shopfloor Insights](https://github.com/faresnov/shopfloor-insights) for test-log Pareto and I-MR measurement analysis; this toolkit focuses on defect counts, corrective actions and structured improvement records. Inputs remain separate. See the [software catalog](https://faresnov.com/engineering) for repositories, demos and tutorials.
